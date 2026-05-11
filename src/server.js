@@ -6,6 +6,7 @@ const rateLimit = require('express-rate-limit');
 const config = require('./config');
 const store = require('./db/store');
 const authRoutes = require('./routes/auth');
+const activityRoutes = require('./routes/activities');
 const { validateCsrf } = require('./middleware/auth');
 
 const app = express();
@@ -44,6 +45,7 @@ app.use('/auth', validateCsrf);
 
 // ─── Routes ────────────────────────────────────────────────
 app.use('/auth', authRoutes);
+app.use('/auth', activityRoutes);
 
 // ─── Health Check ──────────────────────────────────────────
 app.get('/health', (req, res) => {

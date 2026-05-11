@@ -20,11 +20,6 @@ class DataStore {
     if (this.initialized) return;
     this.initialized = true;
     await this._loadFromDisk();
-
-    // Seed sample agent activities if empty
-    if (this.agentActivities.length === 0) {
-      await this._seedSampleAgentActivities();
-    }
   }
 
   // ─── Users ───────────────────────────────────────────────
@@ -33,6 +28,7 @@ class DataStore {
     const id = require('uuid').v4();
     const now = new Date().toISOString();
     const user = {
+      uuid: id,
       id,
       email: email.toLowerCase(),
       passwordHash,
@@ -43,7 +39,7 @@ class DataStore {
     };
     this.users.set(user.email, user);
     await this._saveToDisk();
-    return { id: user.id, email: user.email, name: user.name, createdAt: user.createdAt };
+    return { id: user.id, uuid: user.uuid, email: user.email, name: user.name, createdAt: user.createdAt };
   }
 
   getUserByEmail(email) {
@@ -209,104 +205,6 @@ class DataStore {
    */
   async clearAgentActivities() {
     this.agentActivities = [];
-    await this._saveToDisk();
-  }
-
-  /**
-   * Seed sample agent activities so the Agent Activity Log page has data on first load.
-   */
-  async _seedSampleAgentActivities() {
-    const now = Date.now();
-    const samples = [
-      {
-        agentId: 'gerrad',
-        agentName: 'Gerrad',
-        type: 'chat_response',
-        content: 'I have completed the login page implementation. The JWT auth flow is working with CSRF protection, rate limiting, and account lockout. Ready for review at vc.kevinmanuelsuhandi.com.',
-        recipient: 'Kevin',
-        sender: 'Gerrad',
-        status: 'sent',
-        createdAt: new Date(now - 3600000 * 2).toISOString(),
-      },
-      {
-        agentId: 'yara',
-        agentName: 'Yara',
-        type: 'chat_response',
-        content: 'Here is the design spec for the login page. I used a clean indigo palette with Inter typography. The form includes email validation, password strength indicator, and responsive layout for mobile.',
-        recipient: 'Kevin',
-        sender: 'Yara',
-        status: 'sent',
-        createdAt: new Date(now - 3600000 * 3).toISOString(),
-      },
-      {
-        agentId: 'iris',
-        agentName: 'Iris',
-        type: 'chat_response',
-        content: 'Research complete on authentication best practices. Recommended JWT with refresh tokens stored in HttpOnly cookies, bcrypt for password hashing (12 rounds), and rate limiting with account lockout after 5 failed attempts.',
-        recipient: 'Kevin',
-        sender: 'Iris',
-        status: 'sent',
-        createdAt: new Date(now - 3600000 * 4).toISOString(),
-      },
-      {
-        agentId: 'gerrad',
-        agentName: 'Gerrad',
-        type: 'incoming_message',
-        content: 'Can you add a "Forgot Password" flow with email-based reset tokens? The user should receive a reset link and be able to set a new password.',
-        recipient: 'Gerrad',
-        sender: 'Kevin',
-        status: 'sent',
-        createdAt: new Date(now - 3600000 * 5).toISOString(),
-      },
-      {
-        agentId: 'yara',
-        agentName: 'Yara',
-        type: 'incoming_message',
-        content: 'Please update the login form to show remaining attempts before lockout. Also add a lockout screen with a countdown timer.',
-        recipient: 'Yara',
-        sender: 'Kevin',
-        status: 'sent',
-        createdAt: new Date(now - 3600000 * 6).toISOString(),
-      },
-      {
-        agentId: 'iris',
-        agentName: 'Iris',
-        type: 'chat_response',
-        content: 'Security audit complete. The implementation follows OWASP guidelines. CSRF tokens are properly validated, JWT secrets are strong, and password hashing uses bcrypt with 12 salt rounds. No vulnerabilities found.',
-        recipient: 'Kevin',
-        sender: 'Iris',
-        status: 'sent',
-        createdAt: new Date(now - 3600000 * 8).toISOString(),
-      },
-      {
-        agentId: 'system',
-        agentName: 'System',
-        type: 'system',
-        content: "Deployment complete: login page v1.0.0 deployed to vc.kevinmanuelsuhandi.com. Backend running on port 3001 with PM2. SSL via Let's Encrypt.",
-        recipient: '',
-        sender: 'System',
-        status: 'sent',
-        createdAt: new Date(now - 3600000 * 12).toISOString(),
-      },
-      {
-        agentId: 'gerrad',
-        agentName: 'Gerrad',
-        type: 'chat_response',
-        content: 'Added password reset flow. The forgot password endpoint generates a one-time token valid for 1 hour. The reset password endpoint validates the token and updates the hash. All refresh tokens are revoked on password change for security.',
-        recipient: 'Kevin',
-        sender: 'Gerrad',
-        status: 'sent',
-        createdAt: new Date(now - 3600000 * 24).toISOString(),
-      },
-    ];
-
-    for (const sample of samples) {
-      const id = require('uuid').v4();
-      this.agentActivities.push({
-        id,
-        ...sample,
-      });
-    }
     await this._saveToDisk();
   }
 

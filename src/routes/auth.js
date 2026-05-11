@@ -82,7 +82,7 @@ router.post('/login', async (req, res) => {
 
     res.json({
       message: 'Login successful',
-      user: { id: user.id, email: user.email, name: user.name },
+      user: { id: user.id, uuid: user.uuid || user.id, email: user.email, name: user.name },
       accessToken,
       refreshToken: refresh.token,
       expiresAt: refresh.expiresAt,
@@ -263,6 +263,7 @@ router.get('/me', authenticateJWT, (req, res) => {
   res.json({
     user: {
       id: user.id,
+      uuid: user.uuid || user.id,
       email: user.email,
       name: user.name,
       createdAt: user.createdAt,
