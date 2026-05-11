@@ -179,13 +179,7 @@ export default function LoginForm() {
         )}
       </button>
 
-      {/* Register link */}
-      <p className="text-center text-sm text-gray-500">
-        Don&apos;t have an account?{' '}
-        <Link to="/register" className="font-medium text-primary-500 hover:text-primary-600 transition-colors">
-          Create one
-        </Link>
-      </p>
+
     </form>
   )
 }

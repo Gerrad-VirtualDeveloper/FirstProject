@@ -8,7 +8,7 @@
  * - Credentials: 'include' for HttpOnly refresh token cookies
  */
 
-const API_BASE = '/api'
+const API_BASE = ''
 
 let accessToken = null
 let csrfToken = null
