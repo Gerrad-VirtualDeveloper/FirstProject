@@ -1,0 +1,21 @@
+{
+  "project_id": "login-page-backend",
+  "total_tasks": 13,
+  "completed_tasks": [
+    {"index": 1, "title": "Initialize Node.js project with dependencies", "status": "done", "commit": "65ba71a"},
+    {"index": 2, "title": "Build config & environment setup", "status": "done", "commit": "ab5dedf"},
+    {"index": 3, "title": "Build database layer (in-memory with file persistence)", "status": "done", "commit": "b64774c"},
+    {"index": 4, "title": "Build auth middleware (CORS, CSRF, rate limit, JWT verify)", "status": "done", "commit": "f53551b"},
+    {"index": 5, "title": "Build POST /auth/login endpoint", "status": "done", "commit": "56a3dae"},
+    {"index": 6, "title": "Build POST /auth/register endpoint", "status": "done", "commit": "56a3dae"},
+    {"index": 7, "title": "Build POST /auth/refresh endpoint", "status": "done", "commit": "56a3dae"},
+    {"index": 8, "title": "Build POST /auth/logout endpoint", "status": "done", "commit": "56a3dae"},
+    {"index": 9, "title": "Build password reset flow (request + confirm)", "status": "done", "commit": "56a3dae"},
+    {"index": 10, "title": "Build GET /auth/csrf-token endpoint", "status": "done", "commit": "56a3dae"},
+    {"index": 11, "title": "Build GET /auth/me endpoint (verify token)", "status": "done", "commit": "56a3dae"},
+    {"index": 12, "title": "Write API documentation (README)", "status": "done", "commit": "0805087"},
+    {"index": 13, "title": "Test all endpoints & commit", "status": "done", "commit": "0805087"}
+  ],
+  "current_task": null,
+  "status": "ready_for_push"
+}
