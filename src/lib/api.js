@@ -168,8 +168,7 @@ export const authApi = {
   login: (email, password) =>
     request('POST', '/auth/login', { body: { email, password } }),
 
-  register: (email, password, name) =>
-    request('POST', '/auth/register', { body: { email, password, name } }),
+
 
   logout: (refreshToken) =>
     request('POST', '/auth/logout', { body: { refreshToken } }),

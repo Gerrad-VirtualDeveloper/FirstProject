@@ -58,21 +58,7 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
-  const register = useCallback(async (email, password, name) => {
-    setError(null)
-    setLoading(true)
-    try {
-      const data = await authApi.register(email, password, name)
-      setAccessToken(data.accessToken)
-      setUser(data.user)
-      return data
-    } catch (e) {
-      setError(e)
-      throw e
-    } finally {
-      setLoading(false)
-    }
-  }, [])
+
 
   const logout = useCallback(async () => {
     try {
@@ -114,7 +100,7 @@ export function AuthProvider({ children }) {
     loading,
     error,
     login,
-    register,
+
     logout,
     forgotPassword,
     resetPassword,
