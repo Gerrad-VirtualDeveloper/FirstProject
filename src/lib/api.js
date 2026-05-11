@@ -187,4 +187,13 @@ export const authApi = {
 
   getCsrfToken: () =>
     request('GET', '/auth/csrf-token'),
+
+  getActivities: (params = {}) => {
+    const query = new URLSearchParams()
+    if (params.agentId) query.set('agentId', params.agentId)
+    if (params.type) query.set('type', params.type)
+    if (params.limit) query.set('limit', params.limit)
+    const qs = query.toString()
+    return request('GET', `/auth/activities${qs ? '?' + qs : ''}`)
+  },
 }
