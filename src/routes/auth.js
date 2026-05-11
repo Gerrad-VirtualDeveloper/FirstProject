@@ -271,4 +271,16 @@ router.get('/me', authenticateJWT, (req, res) => {
   });
 });
 
+// ─── GET /auth/activities ────────────────────────────────────
+
+router.get('/activities', authenticateJWT, (req, res) => {
+  const { agentId, type, limit } = req.query;
+  const activities = store.getAgentActivities({
+    agentId: agentId || undefined,
+    type: type || undefined,
+    limit: limit ? parseInt(limit, 10) : 100,
+  });
+  res.json({ activities });
+});
+
 module.exports = router;
