@@ -69,15 +69,16 @@ function validateCsrf(req, res, next) {
 
 /**
  * Generate a CSRF token and set it as a cookie.
+ * Note: secure=false because we're on HTTP. Set to true when HTTPS is enabled.
  */
 function generateCsrfToken(req, res) {
   const crypto = require('crypto');
   const token = crypto.randomBytes(32).toString('hex');
   res.cookie('csrf-token', token, {
-    httpOnly: false, // Must be readable by frontend JS
-    secure: config.isProduction,
+    httpOnly: false,
+    // secure: false,
     sameSite: 'strict',
-    maxAge: 24 * 60 * 60 * 1000, // 24 hours
+    maxAge: 24 * 60 * 60 * 1000,
   });
   return token;
 }

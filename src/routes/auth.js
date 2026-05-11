@@ -32,56 +32,6 @@ router.get('/csrf-token', (req, res) => {
   res.json({ csrfToken: token });
 });
 
-// ─── POST /auth/register ───────────────────────────────────
-
-router.post('/register', async (req, res) => {
-  try {
-    const { email, password, name } = req.body;
-
-    // Validate input
-    if (!email || !password) {
-      return res.status(400).json({ error: 'Email and password are required', code: 'MISSING_FIELDS' });
-    }
-
-    if (password.length < 8) {
-      return res.status(400).json({ error: 'Password must be at least 8 characters', code: 'WEAK_PASSWORD' });
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return res.status(400).json({ error: 'Invalid email format', code: 'INVALID_EMAIL' });
-    }
-
-    // Check if user exists
-    const existing = store.getUserByEmail(email);
-    if (existing) {
-      return res.status(409).json({ error: 'Email already registered', code: 'EMAIL_EXISTS' });
-    }
-
-    // Hash password
-    const salt = await bcrypt.genSalt(12);
-    const passwordHash = await bcrypt.hash(password, salt);
-
-    // Create user
-    const user = await store.createUser({ email, passwordHash, name });
-
-    // Generate tokens
-    const accessToken = generateAccessToken(user);
-    const refresh = generateRefreshToken(user);
-
-    res.status(201).json({
-      message: 'Registration successful',
-      user: { id: user.id, email: user.email, name: user.name },
-      accessToken,
-      refreshToken: refresh.token,
-      expiresAt: refresh.expiresAt,
-    });
-  } catch (err) {
-    console.error('Registration error:', err);
-    res.status(500).json({ error: 'Internal server error', code: 'SERVER_ERROR' });
-  }
-});
-
 // ─── POST /auth/login ──────────────────────────────────────
 
 router.post('/login', async (req, res) => {
