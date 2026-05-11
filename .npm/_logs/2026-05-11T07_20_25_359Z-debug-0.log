@@ -1,0 +1,17 @@
+0 verbose cli /usr/bin/node /usr/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@10.9.7
+2 info using node@v22.22.2
+3 silly config load:file:/usr/lib/node_modules/npm/npmrc
+4 silly config load:file:/opt/vac/data/projects/login-page-frontend/.npmrc
+5 silly config load:file:/usr/etc/npmrc
+6 verbose title npm exec vite build
+7 verbose argv "exec" "--" "vite" "build"
+8 verbose logfile logs-max:10 dir:/opt/vac/data/projects/login-page-frontend/.npm/_logs/2026-05-11T07_20_25_359Z-
+9 verbose logfile /opt/vac/data/projects/login-page-frontend/.npm/_logs/2026-05-11T07_20_25_359Z-debug-0.log
+10 silly logfile done cleaning log files
+11 verbose cwd /opt/vac/data/projects/login-page-frontend
+12 verbose os Linux 5.15.0-176-generic
+13 verbose node v22.22.2
+14 verbose npm  v10.9.7
+15 verbose exit 1
+16 verbose code 1
