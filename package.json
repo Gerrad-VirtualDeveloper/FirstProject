@@ -1,13 +1,15 @@
 {
   "name": "login-page-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Private authentication API for Notion-like app login page",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node src/test.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["auth", "login", "api", "jwt", "bcrypt"],
+  "author": "Gerrad",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",
