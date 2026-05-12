@@ -155,12 +155,6 @@ export default function SettingsPage() {
                 </span>
                 <span className="text-gray-500">Send agent activity data to this endpoint</span>
               </div>
-              <div className="flex items-center gap-3 text-sm">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-medium text-xs">
-                  GET
-                </span>
-                <span className="text-gray-500">Retrieve activity log for this workspace</span>
-              </div>
             </div>
           </section>
 
@@ -231,15 +225,6 @@ export default function SettingsPage() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-sm p-3 bg-gray-50 rounded-lg">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-medium text-xs flex-shrink-0 mt-0.5">
-                    GET
-                  </span>
-                  <div>
-                    <code className="text-xs font-mono text-gray-700">/webhook/v1/&#123;uuid&#125;/agents</code>
-                    <p className="text-gray-500 mt-0.5">List all registered agents for this workspace.</p>
-                  </div>
-                </div>
 
                 <div className="flex items-start gap-3 text-sm p-3 bg-gray-50 rounded-lg">
                   <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-green-50 text-green-700 font-medium text-xs flex-shrink-0 mt-0.5">
@@ -349,12 +334,6 @@ export default function SettingsPage() {
   -d '{
     "status": "busy"
   }'`}</pre>
-                </div>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-gray-700 mb-2">List all agents</h3>
-                <div className="bg-gray-900 rounded-lg p-4 overflow-x-auto">
-                  <pre className="text-sm text-green-300 font-mono leading-relaxed whitespace-pre-wrap">{`curl ${webhookBaseUrl}/webhook/v1/${userUuid}/agents`}</pre>
                 </div>
               </div>
               <div>
