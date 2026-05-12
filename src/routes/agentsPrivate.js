@@ -14,8 +14,9 @@ const { authenticateJWT } = require('../middleware/auth');
 router.use(authenticateJWT);
 
 // ─── GET /auth/agents ─────────────────────────────────────
+// Explicit path to avoid collision with :agentId
 
-router.get('/', (req, res) => {
+router.get('/agents', (req, res) => {
   try {
     const agents = store.getAgents();
     res.json({ agents });
@@ -26,8 +27,9 @@ router.get('/', (req, res) => {
 });
 
 // ─── GET /auth/agents/status ──────────────────────────────
+// MUST be before /agents/:agentId
 
-router.get('/status', (req, res) => {
+router.get('/agents/status', (req, res) => {
   try {
     const statuses = store.getAgentStatuses();
     res.json({ statuses });
@@ -39,7 +41,7 @@ router.get('/status', (req, res) => {
 
 // ─── GET /auth/agents/:agentId ────────────────────────────
 
-router.get('/:agentId', (req, res) => {
+router.get('/agents/:agentId', (req, res) => {
   try {
     const agent = store.getAgent(req.params.agentId);
     if (!agent) {
