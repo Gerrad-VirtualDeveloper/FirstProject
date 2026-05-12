@@ -86,35 +86,5 @@ router.post('/v1/:useruuid/agentactivitylog', async (req, res) => {
   }
 });
 
-// ─── GET /v1/:useruuid/agentactivitylog ───────────────────
-// Optional: retrieve activities for a workspace via webhook endpoint
-router.get('/v1/:useruuid/agentactivitylog', (req, res) => {
-  try {
-    const { useruuid } = req.params;
-    const { agentId, type, limit } = req.query;
-
-    const user = store.getUserById(useruuid);
-    if (!user) {
-      return res.status(404).json({
-        error: 'Workspace not found',
-        code: 'WORKSPACE_NOT_FOUND',
-      });
-    }
-
-    const activities = store.getAgentActivities({
-      agentId: agentId || undefined,
-      type: type || undefined,
-      limit: limit ? parseInt(limit, 10) : 100,
-    });
-
-    res.json({ activities });
-  } catch (err) {
-    console.error('[webhook] Error fetching activities:', err);
-    res.status(500).json({
-      error: 'Internal server error',
-      code: 'SERVER_ERROR',
-    });
-  }
-});
 
 module.exports = router;
