@@ -3,7 +3,6 @@
  * Public webhook endpoints — no JWT required, user UUID in URL path.
  *
  * POST   /webhook/v1/:useruuid/agents              — register/upsert agents
- * GET    /webhook/v1/:useruuid/agents/status       — get all agent statuses
  * POST   /webhook/v1/:useruuid/agents/:agentId/status — update agent status
  */
 const express = require('express');
@@ -51,18 +50,6 @@ router.post('/v1/:useruuid/agents', validateUserUuid, async (req, res) => {
 });
 
 
-// ─── GET /webhook/v1/:useruuid/agents/status ──────────────
-// MUST be before :agentId/status to avoid "status" being captured as agentId
-
-router.get('/v1/:useruuid/agents/status', validateUserUuid, (req, res) => {
-  try {
-    const statuses = store.getAgentStatuses();
-    res.json({ statuses });
-  } catch (err) {
-    console.error('GET /agents/status error:', err);
-    res.status(500).json({ error: 'Internal server error' });
-  }
-});
 
 // ─── POST /webhook/v1/:useruuid/agents/:agentId/status ────
 
