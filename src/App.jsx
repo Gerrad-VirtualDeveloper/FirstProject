@@ -6,6 +6,7 @@ import ResetPasswordPage from './pages/ResetPasswordPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import AgentActivityPage from './pages/AgentActivityPage.jsx'
 import SettingsPage from './pages/SettingsPage.jsx'
+import AgentManagementPage from './pages/AgentManagementPage.jsx'
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
@@ -52,6 +53,7 @@ export default function App() {
       <Route path="/reset-password" element={<PublicRoute><ResetPasswordPage /></PublicRoute>} />
       <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
       <Route path="/agent-activity" element={<ProtectedRoute><AgentActivityPage /></ProtectedRoute>} />
+      <Route path="/agent-management" element={<ProtectedRoute><AgentManagementPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
