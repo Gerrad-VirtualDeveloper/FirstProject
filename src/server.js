@@ -7,6 +7,7 @@ const config = require('./config');
 const store = require('./db/store');
 const authRoutes = require('./routes/auth');
 const activityRoutes = require('./routes/activities');
+const agentsPrivateRoutes = require('./routes/agentsPrivate');
 const webhookRoutes = require('./routes/webhook');
 const agentsRoutes = require('./routes/agents');
 const { validateCsrf } = require('./middleware/auth');
@@ -48,6 +49,7 @@ app.use('/auth', validateCsrf);
 // ─── Routes ────────────────────────────────────────────────
 app.use('/auth', authRoutes);
 app.use('/auth', activityRoutes);
+app.use('/auth', agentsPrivateRoutes);
 app.use('/webhook', webhookRoutes);
 app.use('/webhook', agentsRoutes);
 
