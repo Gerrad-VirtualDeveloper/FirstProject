@@ -8,6 +8,7 @@ const store = require('./db/store');
 const authRoutes = require('./routes/auth');
 const activityRoutes = require('./routes/activities');
 const webhookRoutes = require('./routes/webhook');
+const agentsRoutes = require('./routes/agents');
 const { validateCsrf } = require('./middleware/auth');
 
 const app = express();
@@ -48,6 +49,7 @@ app.use('/auth', validateCsrf);
 app.use('/auth', authRoutes);
 app.use('/auth', activityRoutes);
 app.use('/webhook', webhookRoutes);
+app.use('/webhook', agentsRoutes);
 
 // ─── Health Check ──────────────────────────────────────────
 app.get('/health', (req, res) => {
