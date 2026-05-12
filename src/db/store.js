@@ -209,6 +209,107 @@ class DataStore {
   }
 
   // ─── Persistence ─────────────────────────────────────────
+// ─── Agent Registry ───────────────────────────────────────
+
+  /**
+   * Upsert agents in batch. agentId is the key.
+   */
+  async upsertAgents(agentList) {
+    if (!this.agents) this.agents = new Map();
+    const results = [];
+    for (const agent of agentList) {
+      const existing = this.agents.get(agent.agentId);
+      const record = {
+        agentId: agent.agentId,
+        name: agent.name || agent.agentId,
+        role: agent.role || 'unknown',
+        status: existing ? existing.status : 'offline',
+        currentTask: existing ? existing.currentTask : null,
+        lastSeen: existing ? existing.lastSeen : null,
+        registeredAt: existing ? existing.registeredAt : new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      this.agents.set(agent.agentId, record);
+      results.push(record);
+    }
+    await this._saveToDisk();
+    return results;
+  }
+
+  /**
+   * Get all registered agents with current status.
+   */
+  getAgents() {
+    if (!this.agents) return [];
+    return Array.from(this.agents.values());
+  }
+
+  /**
+   * Get a single agent by agentId.
+   */
+  getAgent(agentId) {
+    if (!this.agents) return null;
+    return this.agents.get(agentId) || null;
+  }
+
+  /**
+   * Update a single agent's status.
+   */
+  async updateAgentStatus(agentId, { status, currentTask }) {
+    if (!this.agents) this.agents = new Map();
+    const agent = this.agents.get(agentId);
+    if (!agent) return null;
+
+    const oldStatus = agent.status;
+    agent.status = status || agent.status;
+    agent.currentTask = currentTask !== undefined ? currentTask : agent.currentTask;
+    agent.lastSeen = new Date().toISOString();
+    agent.updatedAt = new Date().toISOString();
+
+    // Log status change
+    if (!this.agentStatusLog) this.agentStatusLog = [];
+    this.agentStatusLog.unshift({
+      agentId,
+      oldStatus,
+      newStatus: agent.status,
+      currentTask: agent.currentTask,
+      timestamp: new Date().toISOString(),
+    });
+    if (this.agentStatusLog.length > 1000) {
+      this.agentStatusLog = this.agentStatusLog.slice(0, 1000);
+    }
+
+    await this._saveToDisk();
+    return agent;
+  }
+
+  /**
+   * Get all agent statuses (compact).
+   */
+  getAgentStatuses() {
+    if (!this.agents) return [];
+    return Array.from(this.agents.values()).map(a => ({
+      agentId: a.agentId,
+      name: a.name,
+      role: a.role,
+      status: a.status,
+      currentTask: a.currentTask,
+      lastSeen: a.lastSeen,
+    }));
+  }
+
+  /**
+   * Get status change log.
+   */
+  getAgentStatusLog(options = {}) {
+    if (!this.agentStatusLog) return [];
+    let log = this.agentStatusLog;
+    if (options.agentId) {
+      log = log.filter(e => e.agentId === options.agentId);
+    }
+    const limit = options.limit || 100;
+    return log.slice(0, limit);
+  }
 
   async _saveToDisk() {
     if (config.isProduction) {
@@ -222,6 +323,8 @@ class DataStore {
         passwordResetTokens: Array.from(this.passwordResetTokens.entries()),
         loginAttempts: Array.from(this.loginAttempts.entries()),
         agentActivities: this.agentActivities,
+        agents: this.agents ? Array.from(this.agents.entries()) : [],
+        agentStatusLog: this.agentStatusLog || [],
       };
 
       fs.writeFileSync(path.join(dir, 'store.json'), JSON.stringify(data, null, 2));
@@ -240,6 +343,8 @@ class DataStore {
           this.passwordResetTokens = new Map(data.passwordResetTokens || []);
           this.loginAttempts = new Map(data.loginAttempts || []);
           this.agentActivities = data.agentActivities || [];
+          this.agents = new Map(data.agents || []);
+          this.agentStatusLog = data.agentStatusLog || [];
         } catch (err) {
           console.error('Failed to load data from disk:', err.message);
         }
